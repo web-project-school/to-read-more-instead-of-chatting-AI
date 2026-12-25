@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Read Instead of Chatting AI",
+  "version": "1.0.0",
+  "description": "Reminds you to read books while browsing AI chat websites, backed by a local Python tracker.",
+  "permissions": [
+    "tabs",
+    "alarms",
+    "storage",
+    "notifications",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:18765/*",
+    "https://chatgpt.com/*",
+    "https://claude.ai/*",
+    "https://deepseek.com/*",
+    "https://chat.deepseek.com/*",
+    "https://gemini.google.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://claude.ai/*",
+        "https://deepseek.com/*",
+        "https://chat.deepseek.com/*",
+        "https://gemini.google.com/*"
+      ],
+      "css": ["reminder.css"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Read Instead of Chatting AI",
+    "default_popup": "popup.html"
+  }
+}

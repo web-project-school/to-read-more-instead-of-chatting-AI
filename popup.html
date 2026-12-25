@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Read Instead of Chatting AI</title>
+  <style>
+    body {
+      width: 280px;
+      margin: 0;
+      padding: 14px;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    h1 {
+      font-size: 14px;
+      margin: 0 0 10px;
+      color: #38bdf8;
+    }
+    .card {
+      background: #1e293b;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+    .row {
+      display: flex;
+      gap: 6px;
+    }
+    button {
+      flex: 1;
+      padding: 8px;
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      background: #38bdf8;
+      color: #0f172a;
+    }
+    button.secondary {
+      background: #334155;
+      color: #f8fafc;
+    }
+    .field-label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .field {
+      display: flex;
+      gap: 6px;
+    }
+    .field input[type="number"] {
+      flex: 1;
+      padding: 8px 10px;
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      background: #334155;
+      color: #f8fafc;
+      box-sizing: border-box;
+    }
+    .field button {
+      flex: 0 0 auto;
+      padding: 8px 14px;
+    }
+    .status-msg {
+      font-size: 11px;
+      margin-top: 6px;
+      min-height: 14px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <h1>Read Instead of Chatting AI</h1>
+  <div id="status" class="card">Connecting to Python backend...</div>
+
+  <div class="card">
+    <label class="field-label" for="goal-input">Daily goal (minutes)</label>
+    <div class="field">
+      <input id="goal-input" type="number" min="1" step="0.5" />
+      <button id="save-goal-btn">Save</button>
+    </div>
+    <div id="goal-msg" class="status-msg"></div>
+  </div>
+
+  <div class="row">
+    <button id="sync-btn" class="secondary">Sync Config</button>
+    <button id="test-btn">Test Reminder</button>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
